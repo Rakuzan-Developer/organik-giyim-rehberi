@@ -1,0 +1,27 @@
+{
+  "baslik": "Satış Sürecinde Karşılaşılanlar",
+  "giris": "Satışta önemli olan satış yapmak değil, müşteriyi devamlı hâle getirmektir.",
+  "maddeler": [
+    {
+      "baslik": "Müşteriye ulaşmak",
+      "metin": "Kaliteli ürün üretmek tek başına yeterli değildir; ürünün doğru müşteriye ulaşması ve faydasının anlaşılması da en az üretim kadar önemlidir. İlk aşama duyurmaktır."
+    },
+    {
+      "baslik": "İhtiyacı anlamak",
+      "metin": "Satış, müşterinin bu ürünün kendi ihtiyacını karşılayacağına inanarak karar vermesidir. Satış üç kısımdan oluşur: ihtiyacı anlamak, satışı gerçekleştirmek, memnuniyet ve güven ortamını oluşturmak. İnsanlar ürün almak isterken güven de satın almak isterler."
+    },
+    {
+      "baslik": "Kanal seçimi",
+      "metin": "Ya ürüne karşı ihtiyaç oluşturursun ya da ürünün zaten bilindiği yere konumlanırsın. Çarşı tam olarak budur: ilgili ürüne ihtiyacı olan kitlenin gittiği yerdir."
+    },
+    {
+      "baslik": "Satış sonrası ve iade",
+      "metin": "Dijital vitrindeki poz, ışık ve dekor hayatı yansıtmıyor; müşterinin ürünü hareket hâlinde görmesi gerekiyor. Her bedenden insanla çekilmiş 7-8 kullanım videosu, iade gerekçelerinin birçoğunu ortadan kaldırır."
+    },
+    {
+      "baslik": "Sürekli müşteri",
+      "metin": "Ana hedef, bir kere gelmiş kişiyi müşteriye çevirmektir; o zaman satış gerçekten kapanır ve o kişi ayaklı bir reklam panosuna dönüşür. Sürekli birilerine satış yapmak zorunda kalmazsın."
+    }
+  ],
+  "alinti": "\"Ürünümüz piyasaya göre biraz pahalı, evet. Bizler ucuz ürünü satmıyoruz, kaliteli ürünü ucuza satıyoruz.\""
+}

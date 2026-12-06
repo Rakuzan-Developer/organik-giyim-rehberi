@@ -1,0 +1,835 @@
+/* ============================================================
+   Atölye — Organik Giyim (tanıtım sitesi)
+   Palet: Ham Pamuk & Kil — ekru zemin, sıcak kahve, kil vurgusu
+   ============================================================ */
+
+:root {
+  --ekru: #F5F2EC;       /* zemin */
+  --kum: #D9CBB6;        /* açık bej */
+  --ten: #BC9E80;        /* orta ton */
+  --kil: #8C5A3C;        /* vurgu */
+  --is: #2E2A24;         /* ana metin (sıcak koyu kahve) */
+  --is-2: #6E675C;       /* ikincil metin */
+  --cizgi: #DCD5C8;      /* hatlar */
+
+  /* Doğal boya tonları: kökboya, adaçayı, indigo */
+  --gul: #C2938A;        /* gül kurusu */
+  --ada: #96A587;        /* adaçayı yeşili */
+  --civit: #7E95A7;      /* çivit mavisi */
+  --gul-k: #A26B60;      /* metin için koyu tonlar */
+  --ada-k: #66795A;
+  --civit-k: #56708A;
+
+  --serif: "Newsreader", "Times New Roman", serif;
+  --sans: "Archivo", "Segoe UI", sans-serif;
+
+  --mw: 1200px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ekru);
+  color: var(--is);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+.wrap { max-width: var(--mw); margin: 0 auto; padding: 0 2rem; }
+
+/* ---------- Header (yapışkan: kaydırırken hep üstte) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245, 242, 236, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Menünün altındaki "boya ipliği": dört doğal boya tonunun geçişi */
+.site-header::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg,
+    var(--kum) 0%, var(--gul) 28%, var(--ada) 52%, var(--civit) 76%, var(--kum) 100%);
+}
+
+/* Çapa bağlantıları yapışkan menünün altında kalmasın */
+section[id] { scroll-margin-top: 5.5rem; }
+
+.header-in {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.4rem;
+  padding-bottom: 1.4rem;
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--is);
+  text-decoration: none;
+}
+
+.site-nav { display: flex; gap: 2.2rem; font-size: 0.9rem; }
+
+.site-nav a { color: var(--is-2); text-decoration: none; }
+
+.site-nav a:hover { color: var(--kil); }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.nav-toggle span { width: 26px; height: 2px; background: var(--is); }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  min-height: 72vh;
+}
+
+.hero-left {
+  padding: 5rem 3rem 4rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--cizgi);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  line-height: 1.08;
+  max-width: 16ch;
+}
+
+.hero-foot {
+  margin-top: 3rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero-foot p { max-width: 42ch; color: var(--is-2); font-size: 0.975rem; }
+
+.cta {
+  display: inline-block;
+  border: 1px solid var(--kil);
+  padding: 0.75rem 1.8rem;
+  color: var(--kil);
+  text-decoration: none;
+  font-size: 0.925rem;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.cta:hover { background: var(--kil); color: var(--ekru); }
+
+/* Fotoğraf vekilleri: kil/kum tonlu degrade + dokuma dokusu.
+   Gerçek fotoğraflar geldiğinde background-image ile değiştirilecek. */
+.photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  background:
+    radial-gradient(130% 90% at 80% 10%, rgba(245,242,236,0.3), transparent 50%),
+    linear-gradient(155deg, #D9CBB6 0%, #C4AA8C 40%, #A87E5C 72%, #8C5A3C 100%);
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  mix-blend-mode: overlay;
+  background:
+    repeating-linear-gradient(100deg, rgba(255,255,255,0.10) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(10deg, rgba(0,0,0,0.12) 0 1px, transparent 1px 9px);
+}
+
+.photo-cap {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.25rem;
+  z-index: 1;
+  color: rgba(245,242,236,0.9);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Rakamlar bandı ---------- */
+/* Üç rakamın üstünde üçlü boya çubuğu: renk sistemi sayfanın başında tanıtılır */
+.figures { border-bottom: 1px solid var(--cizgi); }
+
+.figures-in { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; }
+
+.figure { padding: 2.2rem 2rem; border-top: 3px solid var(--kum); }
+.figure:nth-child(1) { border-top-color: var(--gul); }
+.figure:nth-child(2) { border-top-color: var(--ada); }
+.figure:nth-child(3) { border-top-color: var(--civit); }
+
+.figure + .figure { border-left: 1px solid var(--cizgi); }
+
+.figure strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 500;
+}
+
+.figure span { color: var(--is-2); font-size: 0.925rem; }
+
+/* ---------- Manifesto ---------- */
+.manifesto { padding-top: 6rem; padding-bottom: 6rem; }
+
+.manifesto-in { display: grid; grid-template-columns: 4fr 8fr; gap: 3rem; }
+
+.manifesto h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--kil);
+}
+
+.manifesto blockquote {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.4;
+  font-weight: 400;
+  max-width: 30ch;
+}
+
+.manifesto cite {
+  display: block;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--is-2);
+  margin-top: 1.5rem;
+}
+
+/* ---------- Koleksiyon / lookbook ---------- */
+.lookbook { padding-bottom: 6rem; }
+
+/* Bölüm renk kodu — Koleksiyon: gül kurusu */
+.lookbook-head {
+  border-top: 3px solid var(--gul);
+  padding-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+.col-season { color: var(--gul-k); font-size: 0.9rem; margin-bottom: 0.4rem; }
+
+.lookbook-head h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 0.8rem;
+}
+
+.col-lead { color: var(--is-2); max-width: 58ch; font-size: 0.975rem; }
+
+/* Tema blokları */
+.theme { margin-bottom: 3.5rem; }
+
+.theme-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3rem;
+  border-top: 1px dashed var(--cizgi);
+  padding-top: 1.4rem;
+  margin-bottom: 1.6rem;
+}
+
+.theme-head h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
+
+.theme-palette {
+  color: var(--is-2);
+  font-size: 0.9rem;
+  max-width: 56ch;
+  text-align: right;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(46,42,36,0.15);
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+.span-3 { grid-column: span 3; }
+.span-4 { grid-column: span 4; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+.span-7 { grid-column: span 7; }
+
+.span-6 .ph, .span-7 .ph { aspect-ratio: 4 / 3; }
+
+.look-cta { display: flex; gap: 1rem; margin-top: 1rem; }
+
+.look-cta .cta { border-color: var(--gul-k); color: var(--gul-k); }
+.look-cta .cta:hover { background: var(--gul-k); color: var(--ekru); }
+
+/* Görsel alanları: içine <img> konduğunda degrade vekilin üzerine oturur */
+.ph img, .photo img, .band img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ph {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+/* Gerçek fotoğraf konan alan: dokuma vekil dokusu kapatılır */
+.has-img::after { display: none; }
+
+.look-wide .ph { aspect-ratio: 4 / 3; }
+
+.ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  background:
+    repeating-linear-gradient(100deg, rgba(255,255,255,0.10) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(10deg, rgba(0,0,0,0.10) 0 1px, transparent 1px 9px);
+}
+
+.ph-cap {
+  position: absolute;
+  bottom: 0.8rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 1;
+  color: rgba(245,242,236,0.92);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+/* Tema III — Boyahane: marka çekimi gelene dek üç kazanın renk vekilleri */
+.ph-gul   { background: linear-gradient(160deg, #D9B3AA 0%, #C2938A 55%, #A26B60 100%); }
+.ph-ada   { background: linear-gradient(160deg, #B6C3A7 0%, #96A587 55%, #66795A 100%); }
+.ph-civit { background: linear-gradient(160deg, #A6B9C9 0%, #7E95A7 55%, #56708A 100%); }
+
+.ph-ekru { background: linear-gradient(160deg, #EFE9DE 0%, #DED3C0 60%, #C9B698 100%); }
+.ph-ekru .ph-cap { color: rgba(46,42,36,0.55); }
+.ph-kum  { background: linear-gradient(160deg, #DDD0BB 0%, #C9B294 55%, #B0906C 100%); }
+.ph-ten  { background: linear-gradient(160deg, #CBAD8E 0%, #BC9E80 50%, #9D7854 100%); }
+.ph-kil  { background: linear-gradient(160deg, #B98A68 0%, #A06F4C 55%, #8C5A3C 100%); }
+.ph-koyu { background: linear-gradient(160deg, #8A6A50 0%, #6B4E38 55%, #4A362A 100%); }
+
+.look figcaption { padding-top: 0.8rem; }
+
+.look figcaption strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.look figcaption span { color: var(--is-2); font-size: 0.875rem; }
+
+.look-credit {
+  font-size: 0.8rem;
+  color: var(--is-2);
+  opacity: 0.8;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Üretim yaklaşımı ---------- */
+.approach { padding-bottom: 6rem; }
+
+/* Bölüm renk kodu — Üretim: adaçayı */
+.approach-head {
+  border-top: 3px solid var(--ada);
+  padding-top: 3rem;
+  margin-bottom: 2.5rem;
+}
+
+.approach-head h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin-bottom: 0.4rem;
+}
+
+.approach-head p { color: var(--is-2); max-width: 52ch; font-size: 0.95rem; }
+
+/* Tarladan Dolaba üretim zinciri */
+.chain {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  counter-reset: none;
+}
+
+.step { border-top: 1px dashed var(--cizgi); padding-top: 1.1rem; }
+
+.step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.step-no {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--ada-k);
+}
+
+.step-head h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.3rem;
+}
+
+.step-ph {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1rem;
+}
+
+.step p {
+  color: var(--is-2);
+  font-size: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.step-cert {
+  display: inline-block;
+  border: 1px dashed var(--kil);
+  border-radius: 3px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.78rem;
+  color: var(--is-2);
+  background: var(--kagit, #F8F5EF);
+}
+
+/* Rozetler kendi boya rengini alır: tarla yeşil, boya/test mavi, el emeği gül */
+.chain .step:nth-child(1) .step-cert { border-color: var(--ada-k); color: var(--ada-k); }
+.chain .step:nth-child(3) .step-cert { border-color: var(--civit-k); color: var(--civit-k); }
+.chain .step:nth-child(4) .step-cert { border-color: var(--gul-k); color: var(--gul-k); }
+
+.chain-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  border-top: 1px solid var(--cizgi);
+  margin-top: 2.5rem;
+  padding-top: 1.8rem;
+}
+
+.chain-foot p { color: var(--is-2); font-size: 0.95rem; max-width: 58ch; }
+
+.chain-foot .cta { border-color: var(--ada-k); color: var(--ada-k); }
+.chain-foot .cta:hover { background: var(--ada-k); color: var(--ekru); }
+
+.approach h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.approach p { color: var(--is-2); font-size: 0.95rem; max-width: 36ch; }
+
+/* ---------- Geniş foto bandı ---------- */
+.band {
+  height: 44vh;
+  min-height: 300px;
+  position: relative;
+  border-top: 1px solid var(--cizgi);
+  border-bottom: 1px solid var(--cizgi);
+  background:
+    linear-gradient(180deg, rgba(245,242,236,0) 60%, rgba(46,42,36,0.25)),
+    linear-gradient(100deg, #D9CBB6 0%, #C9B294 35%, #B08E68 65%, #8C5A3C 100%);
+}
+
+.band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.09) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.10) 0 1px, transparent 1px 8px);
+}
+
+.band figcaption {
+  position: absolute;
+  bottom: 0.9rem;
+  right: 1.4rem;
+  color: rgba(245,242,236,0.9);
+  font-size: 0.8rem;
+}
+
+/* ---------- Değerler tablosu ---------- */
+.values-wrap { padding: 4.5rem 0; }
+
+/* Bölüm renk kodu — Sertifikalar/güven: çivit */
+.values { border-top: 3px solid var(--civit); }
+
+.values-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.values-row dt {
+  padding: 1.6rem 2rem 1.6rem 1.1rem;
+  font-weight: 600;
+  border-right: 1px solid var(--cizgi);
+  border-left: 3px solid var(--civit);
+}
+
+.values-row dd {
+  padding: 1.6rem 0 1.6rem 2rem;
+  color: var(--is-2);
+  max-width: 72ch;
+}
+
+/* ---------- Journal ---------- */
+.journal { padding-bottom: 5rem; }
+
+.journal-head {
+  border-top: 1px solid var(--cizgi);
+  padding-top: 3rem;
+  margin-bottom: 2.5rem;
+}
+
+.journal-head h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin-bottom: 0.4rem;
+}
+
+.journal-head p { color: var(--is-2); font-size: 0.95rem; }
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.post { border-top: 1px dashed var(--cizgi); padding-top: 1.2rem; }
+
+.post time {
+  display: block;
+  color: var(--kil);
+  font-size: 0.825rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Journal konu etiketleri — doğal boya tonlarında */
+.post-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 0.12rem 0.55rem;
+  margin-bottom: 0.6rem;
+}
+.tag-gul   { color: var(--gul-k); border-color: var(--gul-k); }
+.tag-ada   { color: var(--ada-k); border-color: var(--ada-k); }
+.tag-civit { color: var(--civit-k); border-color: var(--civit-k); }
+
+.post h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  margin-bottom: 0.6rem;
+}
+
+.post h3 a { color: var(--is); text-decoration: none; }
+
+.post h3 a:hover { color: var(--kil); }
+
+.post p { color: var(--is-2); font-size: 0.925rem; margin-bottom: 0.9rem; }
+
+.post-more {
+  color: var(--kil);
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--kil);
+  padding-bottom: 1px;
+}
+
+.post-more:hover { color: var(--is); border-color: var(--is); }
+
+/* ---------- Sosyal kanıt şeridi ---------- */
+.proof { border-top: 1px solid var(--cizgi); }
+
+.proof-in { padding-top: 2.5rem; padding-bottom: 2.5rem; text-align: center; }
+
+.proof-label { color: var(--is-2); font-size: 0.875rem; margin-bottom: 1.4rem; }
+
+.proof-logos {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  flex-wrap: wrap;
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.pl { color: var(--is); white-space: nowrap; }
+.pl-serif { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
+.pl-caps { font-size: 1rem; font-weight: 600; letter-spacing: 0.18em; }
+.pl-sans { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+
+.proof-note { color: var(--is-2); opacity: 0.7; font-size: 0.75rem; margin-top: 1.2rem; }
+
+/* ---------- İletişim ---------- */
+.contact { padding: 2rem 0 6rem; }
+
+.contact-in {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--cizgi);
+}
+
+.contact-card { padding: 3.5rem 3rem; }
+
+.contact-card:first-child {
+  border-right: 1px solid var(--cizgi);
+  background: #EFE9DE;
+}
+
+.contact-card h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.contact-card p { color: var(--is-2); max-width: 44ch; margin-bottom: 1.6rem; }
+
+.contact-card address { font-style: normal; line-height: 1.9; }
+
+.contact-card a:not(.cta) { color: var(--kil); }
+
+.contact-card .cta { border-color: var(--civit-k); color: var(--civit-k); }
+.contact-card .cta:hover { background: var(--civit-k); color: var(--ekru); }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--is); color: #B3AC9E; }
+
+/* Menüdeki boya ipliğinin aynısı: sayfa iki ucundan renkle ciltlenir */
+.site-footer::before {
+  content: "";
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg,
+    var(--kum) 0%, var(--gul) 28%, var(--ada) 52%, var(--civit) 76%, var(--kum) 100%);
+}
+
+.footer-in {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.site-footer .wordmark { color: var(--ekru); font-size: 1.25rem; }
+
+/* ---------- Erişilebilirlik ---------- */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--kil);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- Duyarlılık ---------- */
+@media (max-width: 920px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-left { border-right: none; padding: 3rem 0; }
+  .hero-right .photo { min-height: 300px; }
+  .figures-in { grid-template-columns: 1fr; }
+  .figure + .figure { border-left: none; border-top: 1px solid var(--cizgi); }
+  .manifesto-in { grid-template-columns: 1fr; gap: 1rem; }
+  .theme-head { flex-direction: column; gap: 0.5rem; }
+  .theme-palette { text-align: left; }
+  .span-6, .span-7 { grid-column: span 12; }
+  .span-3, .span-4, .span-5 { grid-column: span 6; }
+  .chain { grid-template-columns: 1fr 1fr; }
+  .chain-foot { flex-direction: column; align-items: flex-start; }
+  .contact-in { grid-template-columns: 1fr; }
+  .journal-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .chain { grid-template-columns: 1fr; }
+  .contact-card:first-child { border-right: none; border-bottom: 1px solid var(--cizgi); }
+}
+
+@media (max-width: 640px) {
+  .hero-foot { flex-direction: column; align-items: flex-start; }
+  .values-row { grid-template-columns: 1fr; }
+  .span-3, .span-4, .span-5, .span-6, .span-7 { grid-column: span 12; }
+  .look-cta { flex-direction: column; align-items: flex-start; }
+  .values-row dt { border-right: none; padding-bottom: 0; }
+  .values-row dd { padding-left: 0; }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 4.6rem;
+    left: 1rem;
+    right: 1rem;
+    background: #FBF9F4;
+    border: 1px solid var(--cizgi);
+    padding: 1.25rem;
+    flex-direction: column;
+    gap: 1rem;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(46, 42, 36, 0.12);
+  }
+
+  .site-nav.open { display: flex; }
+
+  .nav-toggle { display: flex; }
+}
+
+/* ============================================================
+   Kitap içeriği bileşenleri (belge yapısına dönüşüm)
+   ============================================================ */
+.hero-eyebrow { color: var(--kil); font-size: 0.95rem; margin-bottom: 1rem; }
+
+.chain-5 { grid-template-columns: repeat(5, 1fr); gap: 1.6rem; }
+
+.probs-wrap { padding-bottom: 6rem; }
+.probs .step-no { color: var(--gul-k); }
+.probs .step h3 { font-size: 1.15rem; }
+
+/* Bölüm başlık çizgisi renk türevleri */
+.sh-gul { border-top-color: var(--gul); }
+.sh-civit { border-top-color: var(--civit); }
+.sh-gul-b { border-top: 3px solid var(--gul); }
+
+.organic-intro { margin-top: 3.5rem; max-width: 70ch; }
+.organic-intro h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin-bottom: 0.6rem; }
+.organic-intro p { color: var(--is-2); font-size: 0.95rem; }
+
+/* Geleneksel vs Organik karşılaştırma tablosu (belgedeki tablo) */
+.compare { width: 100%; border-collapse: collapse; margin-top: 1.6rem; font-size: 0.925rem; }
+.compare th, .compare td { text-align: left; padding: 1rem 1.2rem; border: 1px solid var(--cizgi); vertical-align: top; }
+.compare thead th { font-family: var(--serif); font-weight: 500; font-size: 1.05rem; background: #EFE9DE; color: var(--is); }
+.compare tbody th { font-weight: 600; width: 170px; background: #F8F5EF; color: var(--is); }
+.compare td { color: var(--is-2); }
+.compare td:last-child { background: #EDF0E6; } /* organik sütunu: hafif adaçayı */
+
+/* Motto kartları */
+.saying { font-family: var(--serif); font-size: 1.25rem; line-height: 1.45; margin-bottom: 0.7rem; }
+
+.journal-grid.g4 { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+
+/* Satış bölümü */
+#satis .values { border-top: 1px solid var(--cizgi); }
+#satis .approach-head { margin-bottom: 2rem; }
+.sales-quote { font-family: var(--serif); font-size: 1.4rem; line-height: 1.45; max-width: 36ch; margin-top: 2.5rem; }
+
+/* Başarı öyküsü */
+.story { font-size: clamp(1.15rem, 1.9vw, 1.45rem) !important; max-width: 58ch !important; }
+.story cite { color: var(--kil); }
+
+/* Bölüm sonu sorusu */
+.closing { padding: 5.5rem 0; border-top: 1px solid var(--cizgi); text-align: center; }
+.closing-q { font-family: var(--serif); font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.35; }
+
+/* Tek kartlı iletişim */
+.contact-one { grid-template-columns: 1fr; }
+.contact-one .contact-card { border-right: none; }
+
+@media (max-width: 920px) {
+  .chain-5 { grid-template-columns: 1fr; }
+  .journal-grid.g4 { grid-template-columns: 1fr; }
+  .compare { display: block; overflow-x: auto; }
+}
+
+/* ---------- Kumaş görsel şeridi (organik bölümü altı) ---------- */
+/* Yapısal renk kodu: her kare bir boya tonunun ince üst çizgisini taşır */
+.fabric-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.1rem;
+  margin-top: 2.6rem;
+}
+
+.fabric-strip figure { margin: 0; }
+
+.fabric-strip figure:nth-child(1) { border-top: 3px solid var(--ten); }
+.fabric-strip figure:nth-child(2) { border-top: 3px solid var(--gul); }
+.fabric-strip figure:nth-child(3) { border-top: 3px solid var(--ada); }
+
+.fabric-strip img {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.fabric-strip figcaption {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--is-2);
+  padding-top: 0.55rem;
+}
+
+@media (max-width: 920px) {
+  .fabric-strip { grid-template-columns: 1fr; }
+  .fabric-strip img { height: 230px; }
+}

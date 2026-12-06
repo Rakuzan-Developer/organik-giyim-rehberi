@@ -1,0 +1,39 @@
+{
+  "baslik": "Giyim Sektöründe Yaşanan Temel Problemler",
+  "giris": "Sektörün karşı karşıya olduğu temel sorunlar, ana başlıklar altında.",
+  "maddeler": [
+    {
+      "baslik": "Yüksek maliyetler",
+      "metin": "En temel sorun budur. Kumaş, iplik, enerji, kira ve nakliye giderleri sürekli artıyor; bu da üreticinin kârını eritiyor. Ürün fiyatını aynı oranda artırmak mümkün olmuyor."
+    },
+    {
+      "baslik": "Ucuz üreten ülkelerle rekabet",
+      "metin": "Bangladeş, Vietnam, Mısır ve Çin çok düşük maliyetle üretiyor; büyük markaların siparişleri bu ülkelere kayıyor. Fabrikalar kapanıyor, işten çıkarmalar yaşanıyor."
+    },
+    {
+      "baslik": "İş gücü sorunları",
+      "metin": "Nitelikli eleman bulmak giderek zorlaşıyor. Usta terziler ve deneyimli makineciler emekli oluyor, yerlerini dolduracak kişi yetişmiyor."
+    },
+    {
+      "baslik": "Hızlı moda baskısı",
+      "metin": "Her hafta yeni ürün: üreticiler çok kısa sürede, çok ucuza üretmek zorunda kalıyor; tüketici kıyafeti az giyip hızla atıyor. Shein ve Temu gibi platformlar ciddi tehdit."
+    },
+    {
+      "baslik": "Çevresel sorunlar",
+      "metin": "Bir pamuklu tişört için binlerce litre su harcanıyor; boyalar nehirleri kirletebiliyor; sentetik kumaşlar her yıkamada mikroplastik bırakıyor; atılan kıyafetler geri dönüşmüyor."
+    },
+    {
+      "baslik": "Finansman ve nakit sıkıntısı",
+      "metin": "Büyük markalar ödemeyi 60-120 gün sonra yapıyor; küçük firmalar arada nakit sıkıntısına düşüyor. Yüksek faizle borçlanmak zorlaşıyor."
+    },
+    {
+      "baslik": "Talep dalgalanmaları ve stok",
+      "metin": "Moda hızlı değiştiği için neyin satacağını tahmin etmek zor. Fazla üretilen ürünler elde kalıyor ve indirimle satılmak zorunda kalınıyor."
+    },
+    {
+      "baslik": "Teknolojiye uyum",
+      "metin": "Online satış büyüdükçe mağazaların müşterisi azalıyor. Dijitalleşmeye, otomasyona ve e-ticarete yatırım yapamayan küçük firmalar geride kalıyor."
+    }
+  ],
+  "dipnot": "Avrupa Birliği yeni kurallar getiriyor: ürünlerin daha dayanıklı ve geri dönüştürülebilir olması, karbon salımının raporlanması gibi. Avrupa'ya ihracat yapan firmalar için bu kurallara uyum artık zorunlu hâle geliyor; uyum sağlayamayanlar müşteri kaybedebilir."
+}

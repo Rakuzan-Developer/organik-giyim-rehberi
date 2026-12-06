@@ -1,0 +1,208 @@
+# ===================================================================
+# Decap CMS yapılandırması — Organik Giyim Rehberi içerik paneli
+# KURULUM.md'deki adımlar tamamlanınca aşağıdaki iki satır düzenlenecek:
+#   repo:     GitHub kullanıcı adı / repo adı
+#   base_url: OAuth giriş kapısının (Cloudflare Worker) adresi
+# ===================================================================
+backend:
+  name: github
+  repo: KULLANICI-ADI/REPO-ADI
+  branch: main
+  base_url: https://OAUTH-WORKER-ADRESINIZ.workers.dev
+
+# Bilgisayarda deneme için (npx decap-server çalışırken localhost'ta aktif olur)
+local_backend: true
+
+media_folder: "src/img"
+public_folder: "img"
+
+site_url: ""
+logo_url: ""
+
+collections:
+  - name: "bolumler"
+    label: "Site Bölümleri"
+    description: "Sitedeki her bölümün metinleri ve görselleri. Değişiklik 'Publish' ile kaydedilir; site 1-2 dakika içinde kendiliğinden güncellenir."
+    files:
+
+      - name: "genel"
+        label: "Genel — Başlık ve Alt Bilgi"
+        file: "src/_data/genel.json"
+        fields:
+          - { name: "wordmark", label: "Site başlığı (sol üst)", widget: "string" }
+          - { name: "sayfa_basligi", label: "Tarayıcı sekmesi başlığı", widget: "string" }
+          - { name: "aciklama", label: "Arama motoru açıklaması", widget: "text" }
+          - { name: "footer_adi", label: "Alt bilgi — ad", widget: "string" }
+          - { name: "footer_alt", label: "Alt bilgi — açıklama", widget: "string" }
+          - { name: "telif", label: "Telif satırı", widget: "string" }
+
+      - name: "hero"
+        label: "Giriş (Hero)"
+        file: "src/_data/hero.json"
+        fields:
+          - { name: "ust_baslik", label: "Üst küçük başlık", widget: "string" }
+          - { name: "baslik", label: "Ana başlık (motto)", widget: "string" }
+          - { name: "metin", label: "Giriş metni", widget: "text" }
+          - { name: "buton", label: "Buton yazısı", widget: "string" }
+          - { name: "gorsel", label: "Görsel", widget: "image" }
+          - { name: "gorsel_alt", label: "Görsel açıklaması (görme engelliler için)", widget: "string" }
+          - { name: "gorsel_kredi", label: "Görsel kaynak notu", widget: "string", required: false }
+
+      - name: "rakamlar"
+        label: "Rakamlar Bandı"
+        file: "src/_data/rakamlar.json"
+        fields:
+          - name: "liste"
+            label: "Rakamlar"
+            label_singular: "Rakam"
+            widget: "list"
+            summary: "{{fields.deger}} — {{fields.aciklama}}"
+            fields:
+              - { name: "deger", label: "Değer (ör. %30+)", widget: "string" }
+              - { name: "aciklama", label: "Açıklama", widget: "text" }
+
+      - name: "yapi"
+        label: "1 — Sektörün Yapısı"
+        file: "src/_data/yapi.json"
+        fields:
+          - { name: "baslik", label: "Bölüm başlığı", widget: "string" }
+          - { name: "giris", label: "Bölüm girişi", widget: "text" }
+          - name: "oyuncular"
+            label: "Sektör oyuncuları"
+            label_singular: "Oyuncu"
+            widget: "list"
+            summary: "{{fields.baslik}}"
+            fields:
+              - { name: "baslik", label: "Başlık", widget: "string" }
+              - { name: "metin", label: "Metin", widget: "text" }
+          - { name: "organik_baslik", label: "Organik giyim ara başlığı", widget: "string" }
+          - { name: "organik_metin", label: "Organik giyim metni", widget: "text" }
+          - { name: "tablo_kolonlar", label: "Karşılaştırma tablosu — kolon başlıkları", widget: "list", field: { name: "kolon", label: "Kolon", widget: "string" } }
+          - name: "tablo"
+            label: "Karşılaştırma tablosu — satırlar"
+            label_singular: "Satır"
+            widget: "list"
+            summary: "{{fields.ozellik}}"
+            fields:
+              - { name: "ozellik", label: "Özellik", widget: "string" }
+              - { name: "geleneksel", label: "Geleneksel giyim", widget: "text" }
+              - { name: "organik", label: "Organik giyim", widget: "text" }
+          - name: "kumaslar"
+            label: "Kumaş görselleri"
+            label_singular: "Kumaş görseli"
+            widget: "list"
+            summary: "{{fields.altyazi}}"
+            hint: "İnsan içeren görsel kullanılmaz; yalnızca kumaş/elyaf kareleri."
+            fields:
+              - { name: "gorsel", label: "Görsel", widget: "image" }
+              - { name: "alt", label: "Görsel açıklaması", widget: "string" }
+              - { name: "altyazi", label: "Altyazı", widget: "string" }
+
+      - name: "problemler"
+        label: "2 — Temel Problemler"
+        file: "src/_data/problemler.json"
+        fields:
+          - { name: "baslik", label: "Bölüm başlığı", widget: "string" }
+          - { name: "giris", label: "Bölüm girişi", widget: "text" }
+          - name: "maddeler"
+            label: "Problemler"
+            label_singular: "Problem"
+            widget: "list"
+            summary: "{{fields.baslik}}"
+            fields:
+              - { name: "baslik", label: "Başlık", widget: "string" }
+              - { name: "metin", label: "Metin", widget: "text" }
+          - { name: "dipnot", label: "Dipnot (AB kuralları)", widget: "text" }
+
+      - name: "band"
+        label: "Geniş Fotoğraf Bandı"
+        file: "src/_data/band.json"
+        fields:
+          - { name: "gorsel", label: "Görsel", widget: "image" }
+          - { name: "alt", label: "Görsel açıklaması", widget: "string" }
+          - { name: "kredi", label: "Görsel kaynak notu", widget: "string", required: false }
+
+      - name: "girisimci"
+        label: "3 — Girişimcinin Yaşadıkları"
+        file: "src/_data/girisimci.json"
+        fields:
+          - { name: "baslik", label: "Bölüm başlığı", widget: "string" }
+          - { name: "giris", label: "Bölüm girişi", widget: "text" }
+          - name: "kartlar"
+            label: "Motto kartları"
+            label_singular: "Kart"
+            widget: "list"
+            summary: "{{fields.baslik}}"
+            fields:
+              - name: "renk"
+                label: "Etiket rengi"
+                widget: "select"
+                options:
+                  - { label: "Gül kurusu", value: "gul" }
+                  - { label: "Adaçayı yeşili", value: "ada" }
+                  - { label: "Çivit mavisi", value: "civit" }
+              - { name: "motto", label: "Motto (tırnak içinde)", widget: "string" }
+              - { name: "baslik", label: "Başlık", widget: "string" }
+              - { name: "metin", label: "Metin", widget: "text" }
+
+      - name: "satis"
+        label: "4 — Satış Süreci"
+        file: "src/_data/satis.json"
+        fields:
+          - { name: "baslik", label: "Bölüm başlığı", widget: "string" }
+          - { name: "giris", label: "Bölüm girişi", widget: "text" }
+          - name: "maddeler"
+            label: "Satış maddeleri"
+            label_singular: "Madde"
+            widget: "list"
+            summary: "{{fields.baslik}}"
+            fields:
+              - { name: "baslik", label: "Başlık", widget: "string" }
+              - { name: "metin", label: "Metin", widget: "text" }
+          - { name: "alinti", label: "Kapanış alıntısı", widget: "text" }
+
+      - name: "pazarlama"
+        label: "5 — Pazarlama"
+        file: "src/_data/pazarlama.json"
+        fields:
+          - { name: "baslik", label: "Bölüm başlığı", widget: "string" }
+          - { name: "giris", label: "Bölüm girişi", widget: "text" }
+          - name: "kartlar"
+            label: "Pazarlama kartları"
+            label_singular: "Kart"
+            widget: "list"
+            summary: "{{fields.baslik}}"
+            fields:
+              - { name: "etiket", label: "Etiket yazısı", widget: "string" }
+              - name: "renk"
+                label: "Etiket rengi"
+                widget: "select"
+                options:
+                  - { label: "Gül kurusu", value: "gul" }
+                  - { label: "Adaçayı yeşili", value: "ada" }
+                  - { label: "Çivit mavisi", value: "civit" }
+              - { name: "baslik", label: "Başlık", widget: "string" }
+              - { name: "metin", label: "Metin", widget: "text" }
+
+      - name: "ornek"
+        label: "Başarı Öyküsü"
+        file: "src/_data/ornek.json"
+        fields:
+          - { name: "baslik", label: "Bölüm başlığı", widget: "string" }
+          - { name: "metin", label: "Öykü metni", widget: "text" }
+          - { name: "vurgu", label: "Vurgu cümlesi", widget: "string" }
+
+      - name: "kapanis"
+        label: "Kapanış Sorusu"
+        file: "src/_data/kapanis.json"
+        fields:
+          - { name: "satir1", label: "1. satır", widget: "string" }
+          - { name: "satir2", label: "2. satır", widget: "string" }
+
+      - name: "iletisim"
+        label: "İletişim"
+        file: "src/_data/iletisim.json"
+        fields:
+          - { name: "baslik", label: "Bölüm başlığı", widget: "string" }
+          - { name: "metin", label: "Metin", widget: "text" }
+          - { name: "eposta", label: "E-posta adresi", widget: "string", required: false, hint: "Boş bırakılırsa sitede 'E-posta adresi eklenecek' yazar." }

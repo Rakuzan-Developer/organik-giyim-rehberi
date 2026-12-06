@@ -1,0 +1,42 @@
+{
+  "baslik": "Girişimcinin Yaşadıkları",
+  "giris": "Her başlıkta aynı düzen: motto, örnek ya da metafor ve mesaj.",
+  "kartlar": [
+    {
+      "renk": "gul",
+      "motto": "\"Girişimci risk alan kişidir.\"",
+      "baslik": "Girişimci ile yatırımcı ayrımı",
+      "metin": "Girişimci işin fikir babasıdır; sermayedar ise yatırımcıdır. Ülkemizde ikisi çoğu zaman aynı kişi olarak anılır; iç içe geçen yapıda güçler ve yetki birbirine karışır."
+    },
+    {
+      "renk": "ada",
+      "motto": "\"İlk zaman çırak olarak başlarsın.\"",
+      "baslik": "Başlangıçta karşılaşılan engeller",
+      "metin": "İyi bir ustanın çırağı ol. Tüm aksilikler çırağı bulur; işin en iyi yanı da bu — aksilikleri yaşayan çırak, farklı çözüm yollarını deneyimlediği için daha iyi öğrenir."
+    },
+    {
+      "renk": "civit",
+      "motto": "\"Gerçek pazar, müşterinin ihtiyacı olduğu yerdedir.\"",
+      "baslik": "Müşteri bulmak ve güven kazanmak",
+      "metin": "Her yerde var olmaya çalışmakla müşteri kazanılmaz. Saha araştırması yapılmalı, oranın ihtiyacı netleştirilmeli; ihtiyacı gidermeden sadakat kazanılmaz."
+    },
+    {
+      "renk": "civit",
+      "motto": "\"Tedbir alınabilir ancak riskler hep vardır.\"",
+      "baslik": "Sınırlı sermaye ile ilerlemek",
+      "metin": "Tedbirsiz ticarete atıldığında dibini görmediğin suya dalmış gibisin. Bir süre hiç tahsilat almasan bile yetecek nakdin kenarda ayrılmış olması gerekir."
+    },
+    {
+      "renk": "gul",
+      "motto": "\"Malın iyisini onun pazarında bulursun.\"",
+      "baslik": "Tedarikçi ve üretici bulmak",
+      "metin": "Bir işin pazarında olmak önemlidir; orası bir mahalle gibidir. Kumaşçıyı tanıdın, yarın onun iplikçisini de tanıyacaksın. Deneyimli ve güvenilir satın alma ekibi kilittir."
+    },
+    {
+      "renk": "ada",
+      "motto": "\"Büyümek için küçülmeyi göze almak gerekir.\"",
+      "baslik": "Büyüme kararı ve ölçeklenme",
+      "metin": "Büyüme kararı vermeden önce ihtiyaç iyi analiz edilmeli: sıkışıklık bir problemin sonucu mu? Önce sorunu bulmak, sonra çözümde ısrarcı olmak lazım."
+    }
+  ]
+}

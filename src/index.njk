@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ genel.sayfa_basligi }}</title>
+<meta name="description" content="{{ genel.aciklama }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="wordmark" href="#">{{ genel.wordmark }}</a>
+    <nav class="site-nav" id="siteNav">
+      <a href="#yapi">Sektörün Yapısı</a>
+      <a href="#problemler">Problemler</a>
+      <a href="#girisimci">Girişimcinin Yaşadıkları</a>
+      <a href="#satis">Satış</a>
+      <a href="#pazarlama">Pazarlama</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO: kitabın mottosu ============ -->
+  <section class="wrap hero">
+    <div class="hero-left">
+      <div>
+        <p class="hero-eyebrow">{{ hero.ust_baslik }}</p>
+        <h1>{{ hero.baslik }}</h1>
+      </div>
+      <div class="hero-foot">
+        <p>{{ hero.metin }}</p>
+        <a class="cta" href="#problemler">{{ hero.buton }}</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="photo photo-hero has-img">
+        <img src="{{ hero.gorsel }}" alt="{{ hero.gorsel_alt }}">
+        {% if hero.gorsel_kredi %}<span class="photo-cap">{{ hero.gorsel_kredi }}</span>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RAKAMLAR (belgeden) ============ -->
+  <section class="figures">
+    <div class="wrap figures-in">
+      {% for r in rakamlar.liste %}
+      <div class="figure"><strong>{{ r.deger }}</strong><span>{{ r.aciklama }}</span></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ============ 1. GİYİM SEKTÖRÜNÜN YAPISI ============ -->
+  <section class="wrap approach" id="yapi">
+    <div class="approach-head">
+      <h2>{{ yapi.baslik }}</h2>
+      <p>{{ yapi.giris }}</p>
+    </div>
+    <ol class="chain chain-5">
+      {% for o in yapi.oyuncular %}
+      <li class="step">
+        <div class="step-head"><span class="step-no">{{ loop.index | pad2 }}</span><h3>{{ o.baslik }}</h3></div>
+        <p>{{ o.metin }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <!-- Organik giyimin sektördeki yeri + karşılaştırma tablosu (belgedeki tablo) -->
+    <div class="organic-intro">
+      <h3>{{ yapi.organik_baslik }}</h3>
+      <p>{{ yapi.organik_metin }}</p>
+    </div>
+    <table class="compare">
+      <thead>
+        <tr>{% for k in yapi.tablo_kolonlar %}<th>{{ k }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for s in yapi.tablo %}
+        <tr><th>{{ s.ozellik }}</th><td>{{ s.geleneksel }}</td><td>{{ s.organik }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- Kumaş görselleri: doğal elyaf ve bitkisel boya tonları (temsilî stok görseller, insansız) -->
+    <div class="fabric-strip">
+      {% for k in yapi.kumaslar %}
+      <figure>
+        <img src="{{ k.gorsel }}" alt="{{ k.alt }}" loading="lazy">
+        <figcaption>{{ k.altyazi }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ============ 2. TEMEL PROBLEMLER ============ -->
+  <section class="wrap probs-wrap" id="problemler">
+    <div class="approach-head sh-gul">
+      <h2>{{ problemler.baslik }}</h2>
+      <p>{{ problemler.giris }}</p>
+    </div>
+    <ol class="chain probs">
+      {% for m in problemler.maddeler %}
+      <li class="step">
+        <div class="step-head"><span class="step-no">{{ loop.index | pad2 }}</span><h3>{{ m.baslik }}</h3></div>
+        <p>{{ m.metin }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="chain-foot">
+      <p>{{ problemler.dipnot }}</p>
+    </div>
+  </section>
+
+  <!-- ============ GENİŞ FOTO BANDI ============ -->
+  <figure class="band has-img">
+    <img src="{{ band.gorsel }}" alt="{{ band.alt }}" loading="lazy">
+    {% if band.kredi %}<figcaption>{{ band.kredi }}</figcaption>{% endif %}
+  </figure>
+
+  <!-- ============ 3. GİRİŞİMCİNİN YAŞADIKLARI ============ -->
+  <section class="wrap journal" id="girisimci">
+    <div class="journal-head">
+      <h2>{{ girisimci.baslik }}</h2>
+      <p>{{ girisimci.giris }}</p>
+    </div>
+    <div class="journal-grid">
+      {% for k in girisimci.kartlar %}
+      <article class="post">
+        <span class="post-tag tag-{{ k.renk }}">Motto</span>
+        <p class="saying">{{ k.motto }}</p>
+        <h3>{{ k.baslik }}</h3>
+        <p>{{ k.metin }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ============ 4. SATIŞ SÜRECİ ============ -->
+  <section class="values-wrap" id="satis">
+    <div class="wrap">
+      <div class="approach-head sh-civit">
+        <h2>{{ satis.baslik }}</h2>
+        <p>{{ satis.giris }}</p>
+      </div>
+    </div>
+    <dl class="wrap values">
+      {% for m in satis.maddeler %}
+      <div class="values-row">
+        <dt>{{ m.baslik }}</dt>
+        <dd>{{ m.metin }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    <div class="wrap">
+      <p class="sales-quote">{{ satis.alinti }}</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. PAZARLAMA ============ -->
+  <section class="wrap journal" id="pazarlama">
+    <div class="journal-head sh-gul-b">
+      <h2>{{ pazarlama.baslik }}</h2>
+      <p>{{ pazarlama.giris }}</p>
+    </div>
+    <div class="journal-grid g4">
+      {% for k in pazarlama.kartlar %}
+      <article class="post">
+        <span class="post-tag tag-{{ k.renk }}">{{ k.etiket }}</span>
+        <h3>{{ k.baslik }}</h3>
+        <p>{{ k.metin }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ============ ÖRNEK OLAY (belgeden başarı öyküsü) ============ -->
+  <section class="wrap manifesto" id="ornek">
+    <div class="manifesto-in">
+      <h2>{{ ornek.baslik }}</h2>
+      <blockquote class="story">
+        {{ ornek.metin }}
+        <cite>{{ ornek.vurgu }}</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ============ BÖLÜM SONU ============ -->
+  <section class="closing">
+    <div class="wrap">
+      <p class="closing-q">{{ kapanis.satir1 }}<br>{{ kapanis.satir2 }}</p>
+    </div>
+  </section>
+
+  <!-- ============ İLETİŞİM ============ -->
+  <section class="contact" id="iletisim">
+    <div class="wrap contact-in contact-one">
+      <div class="contact-card">
+        <h2>{{ iletisim.baslik }}</h2>
+        <p>{{ iletisim.metin }}</p>
+        {% if iletisim.eposta %}
+        <address><a href="mailto:{{ iletisim.eposta }}">{{ iletisim.eposta }}</a></address>
+        {% else %}
+        <address>E-posta adresi eklenecek</address>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <span class="wordmark">{{ genel.footer_adi }}</span>
+    <span>{{ genel.footer_alt }}</span>
+    <span class="footer-fine">{{ genel.telif }}</span>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('siteNav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>

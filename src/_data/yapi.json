@@ -1,0 +1,72 @@
+{
+  "baslik": "Giyim Sektörünün Yapısı",
+  "giris": "Sektörün temel oyuncuları üretim, tasarım, lojistik, perakende ve teknoloji başlıkları altında toplanır.",
+  "oyuncular": [
+    {
+      "baslik": "Tedarikçiler ve Üreticiler",
+      "metin": "Elyafı ipliğe, ipliği kumaşa dönüştüren tekstil fabrikaları; tasarımları seri üretime döken konfeksiyon atölyeleri; düğme, fermuar, etiket gibi tamamlayıcıları sağlayan aksesuar tedarikçileri."
+    },
+    {
+      "baslik": "Tasarım ve Markalama",
+      "metin": "Trendleri öngörerek koleksiyonları hazırlayan tasarımcılar ve stilistler; haute couture üreten moda evleri; trend ürünleri hızla kitlelere ulaştıran hızlı moda devleri."
+    },
+    {
+      "baslik": "Satış ve Dağıtım",
+      "metin": "Çok katlı mağazalar ve zincir perakendeciler; dijital dönüşümle satışların merkezine oturan e-ticaret pazaryerleri; üretici ile perakendeci arasında köprü kuran toptancılar."
+    },
+    {
+      "baslik": "Lojistik ve Teknoloji",
+      "metin": "Depolama ve teslimatı yöneten entegre lojistik şirketleri; tasarım programları (CAD), tedarik zinciri yazılımları (ERP) ve akıllı kumaş AR-GE'si yapan teknoloji firmaları."
+    },
+    {
+      "baslik": "Girişimciler",
+      "metin": "Pazara her kanaldan girmiş yeni işletmeler. Bu işletmeler orta ya da küçük ölçekteler."
+    }
+  ],
+  "organik_baslik": "Organik giyimin sektördeki yeri",
+  "organik_metin": "Organik giyim, küresel hazır giyim sektörü içinde büyüme hızını artırmış özel bir alandır. Hızlı modanın neden olduğu çevre kirliliğine karşı, \"sürdürülebilir moda\" hareketinin en somut ve sertifikalı halkasını oluşturur. Organik giyimi \"yeşil aklama\" yapan markalardan ayıran en önemli unsur, GOTS gibi uluslararası sertifikalardır; bu sertifikalar ürünü doğrudan premium segmente taşır.",
+  "tablo_kolonlar": [
+    "Özellik",
+    "Geleneksel Giyim (Hızlı Moda)",
+    "Organik Giyim (Sürdürülebilir Moda)"
+  ],
+  "tablo": [
+    {
+      "ozellik": "Ham madde",
+      "geleneksel": "Sentetik (polyester vb.) ve GDO'lu pamuk",
+      "organik": "GDO'suz, pestisitsiz organik pamuk, keten, kenevir"
+    },
+    {
+      "ozellik": "Üretim maliyeti",
+      "geleneksel": "Düşük maliyet, yüksek hacim",
+      "organik": "Yüksek ham madde, sertifika ve etik işçilik maliyeti"
+    },
+    {
+      "ozellik": "Fiyat segmenti",
+      "geleneksel": "Ekonomik, her bütçeye uygun",
+      "organik": "Premium, %30+ daha pahalı"
+    },
+    {
+      "ozellik": "Pazar payı",
+      "geleneksel": "Sektörün ezici çoğunluğu",
+      "organik": "Hızla büyüyen, hacimce küçük ama değerce yüksek niş pazar"
+    }
+  ],
+  "kumaslar": [
+    {
+      "gorsel": "img/kumas-dokum.jpg",
+      "alt": "Ten renginde kumaşın yumuşak kıvrımlarının yakın çekimi",
+      "altyazi": "Ten renginde dokuma — temsilî görsel"
+    },
+    {
+      "gorsel": "img/kumas-boya-tonlari.jpg",
+      "alt": "Bitkisel boya tonlarında katlanmış ketenler: adaçayı, ekru, gül kurusu, çivit",
+      "altyazi": "Bitkisel boya tonlarında keten — temsilî görsel (Pexels)"
+    },
+    {
+      "gorsel": "img/kumas-triko.jpg",
+      "alt": "Ekru ve kahve tonlarında katlanmış triko istifi",
+      "altyazi": "Ekru triko, doğal elyaf — temsilî görsel"
+    }
+  ]
+}

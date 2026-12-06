@@ -1,0 +1,30 @@
+{
+  "baslik": "Pazarlama Sürecinde Karşılaşılanlar",
+  "giris": "Hedef kitlenin ve ihtiyacının çok iyi belirlenmesi — ana strateji.",
+  "kartlar": [
+    {
+      "etiket": "Ana strateji",
+      "renk": "gul",
+      "baslik": "Hedef kitleyi belirlemek",
+      "metin": "Esnaf kıyafetinde fiyatın uygun olması; jet sosyetede kalite, farklılık ve daha yüksek ücret; üst düzey beyaz yakada smart casual olması."
+    },
+    {
+      "etiket": "Ana ölçü",
+      "renk": "civit",
+      "baslik": "Sosyal medya ve dijital",
+      "metin": "İlk pazarlama stratejisi olmamalı, tek kanal olmamalı; ama mutlaka stratejilerin içinde yer almalı."
+    },
+    {
+      "etiket": "Güvenilirlik",
+      "renk": "ada",
+      "baslik": "Organik iddiasının ispatı",
+      "metin": "Kendi güvenilirliğini ispatlayacak bir sertifikasyon sistemi oluşturulabilir. Sektöre önderlik yapılabilir; bu ikinci ustalık stratejisi olabilir."
+    },
+    {
+      "etiket": "Ana strateji",
+      "renk": "gul",
+      "baslik": "Rakiplerden ayrışmak",
+      "metin": "Sektöre öncülük edecek hareketler yapmak, herkesin faydasına olacak şekilde kendine ekstra iş çıkarmak. Yeni yol açan kişi olmak, firmayı rakiplerinden ayrıştırır."
+    }
+  ]
+}
