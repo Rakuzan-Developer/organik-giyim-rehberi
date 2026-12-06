@@ -6,7 +6,7 @@
 # ===================================================================
 backend:
   name: github
-  repo: KULLANICI-ADI/REPO-ADI
+  repo: Rakuzan-Developer/organik-giyim-rehberi
   branch: main
   base_url: https://OAUTH-WORKER-ADRESINIZ.workers.dev
 
