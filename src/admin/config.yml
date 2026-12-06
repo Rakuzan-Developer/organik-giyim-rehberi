@@ -8,7 +8,7 @@ backend:
   name: github
   repo: Rakuzan-Developer/organik-giyim-rehberi
   branch: main
-  base_url: https://OAUTH-WORKER-ADRESINIZ.workers.dev
+  base_url: https://sveltia-cms-auth.ahmedakky.workers.dev
 
 # Bilgisayarda deneme için (npx decap-server çalışırken localhost'ta aktif olur)
 local_backend: true
